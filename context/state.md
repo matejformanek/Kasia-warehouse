@@ -5,6 +5,11 @@
 
 ## Done
 
+- **2026-12-10** — **TLS/headers audit + analytics host hardening**
+  ([`0108`](./decisions/0108-analytics-host-headers-and-caa.md)): apex was
+  clean; `analytics.kasia.cz` now gets HSTS + stripped `Server`/`X-Powered-By`/
+  `Via` in `Caddyfile` (proxy recreate on deploy, RUNBOOK § 5b). **Pending, user
+  side:** add DNS CAA `0 issue "letsencrypt.org"` on `kasia.cz`.
 - **2026-11-02** — **Statistiky: vlastník analytics screen**
   ([`0107`](./decisions/0107-analytics-dashboard-chartjs.md)) at
   `/sklad/statistiky/` (sidebar Správa, vlastník-only). Filters via GET

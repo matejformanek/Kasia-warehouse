@@ -42,6 +42,13 @@ www.kasia.cz {
 # Sibling host block; cert auto-provisioned the same way as the apex. The
 # *.kasia.cz wildcard A record already resolves here, so no DNS action needed.
 analytics.kasia.cz {
+    # Same transport hardening as the apex, per 0108. No includeSubDomains.
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        -Server
+        -X-Powered-By
+        -Via
+    }
     reverse_proxy umami:3000
     encode zstd gzip
     log {
